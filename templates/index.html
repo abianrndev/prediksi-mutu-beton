@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pakar Prediksi Kuat Tekan Beton</title>
+
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />  
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVBAR═ -->
+<nav class="navbar navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <span class="navbar-brand fw-bold fs-5">
+            <i class="bi bi-building me-2"></i>
+            Sistem Pakar Prediksi Kuat Tekan Beton
+        </span>
+        <span class="badge bg-light text-primary">Fuzzy Mamdani</span>
+    </div>
+</nav>
+
+<!-- main -->
+<div class="container my-4">
+    <div class="row g-4">
+
+        <!-- ───────────────────────────────────
+             KOLOM KIRI: FORM INPUT
+        ─────────────────────────────────────── -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-primary text-white">
+                    <i class="bi bi-input-cursor-text me-2"></i>
+                    <strong>Input Komposisi Beton</strong>
+                </div>
+                <div class="card-body">
+                    <form id="formPrediksi" novalidate>
+
+                        <!-- Cement -->
+                        <div class="mb-3">
+                            <label for="cement" class="form-label fw-semibold">
+                                <i class="bi bi-bag-fill text-secondary me-1"></i>
+                                Cement
+                                <span class="text-muted fw-normal">(kg/m³)</span>
+                            </label>
+                            <input
+                                type="number" id="cement" name="cement"
+                                class="form-control" step="0.01"
+                                min="{{ ranges.cement[0] }}" max="{{ ranges.cement[1] }}"
+                                placeholder="150 – 550"
+                                required
+                            />
+                            <div class="form-text">
+                                Range: {{ ranges.cement[0] }} – {{ ranges.cement[1] }} kg/m³
+                            </div>
+                            <div class="invalid-feedback">
+                                Masukkan nilai antara {{ ranges.cement[0] }} – {{ ranges.cement[1] }}.
+                            </div>
+                        </div>
+
+                        <!-- Water -->
+                        <div class="mb-3">
+                            <label for="water" class="form-label fw-semibold">
+                                <i class="bi bi-droplet-fill text-primary me-1"></i>
+                                Water
+                                <span class="text-muted fw-normal">(kg/m³)</span>
+                            </label>
+                            <input
+                                type="number" id="water" name="water"
+                                class="form-control" step="0.01"
+                                min="{{ ranges.water[0] }}" max="{{ ranges.water[1] }}"
+                                placeholder="120 – 250"
+                                required
+                            />
+                            <div class="form-text">
+                                Range: {{ ranges.water[0] }} – {{ ranges.water[1] }} kg/m³
+                            </div>
+                            <div class="invalid-feedback">
+                                Masukkan nilai antara {{ ranges.water[0] }} – {{ ranges.water[1] }}.
+                            </div>
+                        </div>
+
+                        <!-- Coarse Aggregate -->
+                        <div class="mb-3">
+                            <label for="coarse_aggregate" class="form-label fw-semibold">
+                                <i class="bi bi-circle-fill text-warning me-1"></i>
+                                Coarse Aggregate
+                                <span class="text-muted fw-normal">(kg/m³)</span>
+                            </label>
+                            <input
+                                type="number" id="coarse_aggregate" name="coarse_aggregate"
+                                class="form-control" step="0.01"
+                                min="{{ ranges.coarse_aggregate[0] }}" max="{{ ranges.coarse_aggregate[1] }}"
+                                placeholder="800 – 1150"
+                                required
+                            />
+                            <div class="form-text">
+                                Range: {{ ranges.coarse_aggregate[0] }} – {{ ranges.coarse_aggregate[1] }} kg/m³
+                            </div>
+                            <div class="invalid-feedback">
+                                Masukkan nilai antara {{ ranges.coarse_aggregate[0] }} – {{ ranges.coarse_aggregate[1] }}.
+                            </div>
+                        </div>
+
+                        <!-- Fine Aggregate -->
+                        <div class="mb-3">
+                            <label for="fine_aggregate" class="form-label fw-semibold">
+                                <i class="bi bi-dot text-success me-1" style="font-size:1.4rem"></i>
+                                Fine Aggregate
+                                <span class="text-muted fw-normal">(kg/m³)</span>
+                            </label>
+                            <input
+                                type="number" id="fine_aggregate" name="fine_aggregate"
+                                class="form-control" step="0.01"
+                                min="{{ ranges.fine_aggregate[0] }}" max="{{ ranges.fine_aggregate[1] }}"
+                                placeholder="500 – 900"
+                                required
+                            />
+                            <div class="form-text">
+                                Range: {{ ranges.fine_aggregate[0] }} – {{ ranges.fine_aggregate[1] }} kg/m³
+                            </div>
+                            <div class="invalid-feedback">
+                                Masukkan nilai antara {{ ranges.fine_aggregate[0] }} – {{ ranges.fine_aggregate[1] }}.
+                            </div>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="mb-4">
+                            <label for="age" class="form-label fw-semibold">
+                                <i class="bi bi-calendar3 text-danger me-1"></i>
+                                Age
+                                <span class="text-muted fw-normal">(hari)</span>
+                            </label>
+                            <input
+                                type="number" id="age" name="age"
+                                class="form-control" step="1"
+                                min="{{ ranges.age[0] }}" max="{{ ranges.age[1] }}"
+                                placeholder="1 – 365"
+                                required
+                            />
+                            <div class="form-text">
+                                Range: {{ ranges.age[0] }} – {{ ranges.age[1] }} hari
+                            </div>
+                            <div class="invalid-feedback">
+                                Masukkan nilai antara {{ ranges.age[0] }} – {{ ranges.age[1] }}.
+                            </div>
+                        </div>
+
+                        <!-- Tombol -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg" id="btnPredict">
+                                <i class="bi bi-cpu me-2"></i>
+                                Prediksi Kuat Tekan
+                            </button>
+                            <button type="reset" class="btn btn-outline-secondary" id="btnReset">
+                                <i class="bi bi-arrow-counterclockwise me-2"></i>
+                                Reset
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ───────────────────────────────────
+             KOLOM KANAN: HASIL PREDIKSI
+        ─────────────────────────────────────── -->
+        <div class="col-lg-7">
+
+            <!-- Alert Error -->
+            <div id="alertError" class="alert alert-danger d-none" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span id="alertErrorMsg"></span>
+            </div>
+
+            <!-- Placeholder sebelum prediksi -->
+            <div id="placeholderResult" class="card shadow-sm">
+                <div class="card-body text-center py-5 text-muted">
+                    <i class="bi bi-building display-1 opacity-25"></i>
+                    <p class="mt-3 fs-5">Isi form di sebelah kiri, lalu klik<br/><strong>Prediksi Kuat Tekan</strong></p>
+                </div>
+            </div>
+
+            <!-- Panel Hasil (tersembunyi sampai ada hasil) -->
+            <div id="panelHasil" class="d-none">
+
+                <!-- Card: Hasil Utama -->
+                <div class="card shadow-sm mb-3">
+                    <div class="card-header bg-success text-white">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <strong>Hasil Prediksi</strong>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center g-3">
+                            <div class="col-6">
+                                <div class="result-box p-3 rounded bg-light">
+                                    <div class="text-muted small mb-1">Kuat Tekan</div>
+                                    <div class="fw-bold fs-2 text-success" id="resultMPa">–</div>
+                                    <div class="text-muted small">MPa</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="result-box p-3 rounded bg-light">
+                                    <div class="text-muted small mb-1">Mutu Beton</div>
+                                    <div class="fw-bold fs-2 text-primary" id="resultMutu">–</div>
+                                    <div class="text-muted small" id="resultMutuDesc">–</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card: Chart Defuzzifikasi -->
+                <div class="card shadow-sm mb-3">
+                    <div class="card-header">
+                        <i class="bi bi-graph-up me-2"></i>
+                        <strong>Grafik Output Fuzzy (Defuzzifikasi)</strong>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartDefuzz" height="120"></canvas>
+                    </div>
+                </div>
+
+                <!-- Card: Derajat Keanggotaan -->
+                <div class="card shadow-sm mb-3">
+                    <div class="card-header">
+                        <i class="bi bi-bar-chart-fill me-2"></i>
+                        <strong>Derajat Keanggotaan Input</strong>
+                    </div>
+                    <div class="card-body">
+                        <div id="membershipTable"></div>
+                    </div>
+                </div>
+
+                <!-- Card: Rules yang Aktif -->
+                <div class="card shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="bi bi-list-check me-2"></i>
+                            <strong>Rules yang Aktif</strong>
+                        </span>
+                        <span class="badge bg-primary" id="badgeRules">0 rules</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="text-center" style="width:60px">Rule</th>
+                                        <th>Kondisi</th>
+                                        <th class="text-center">Output</th>
+                                        <th class="text-center">Fire Strength</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rulesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /panelHasil -->
+
+        </div>
+        <!-- /kolom kanan -->
+
+    </div>
+    <!-- /row -->
+</div>
+<!-- /container -->
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="bg-light border-top mt-5 py-3 text-center text-muted small">
+    Sistem Pakar Prediksi Kuat Tekan Beton &mdash; Fuzzy Logic Mamdani &copy; 2025
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

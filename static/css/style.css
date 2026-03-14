@@ -1,0 +1,303 @@
+/* =============================================================
+   style.css - Custom Styling
+   Sistem Pakar Prediksi Kuat Tekan Beton
+   ============================================================= */
+
+/* ─────────────────────────────────────────────
+   GLOBAL
+───────────────────────────────────────────── */
+body {
+	background-color: #f4f6f9;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+footer {
+	margin-top: auto;
+}
+
+/* ─────────────────────────────────────────────
+ NAVBAR
+───────────────────────────────────────────── */
+.navbar {
+	padding: 0.75rem 1rem;
+}
+
+.navbar-brand {
+	letter-spacing: 0.3px;
+}
+
+/* ─────────────────────────────────────────────
+ CARD
+��──────────────────────────────────────────── */
+.card {
+	border: none;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.card-header {
+	font-size: 0.95rem;
+	padding: 0.75rem 1.25rem;
+	border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.card-body {
+	padding: 1.25rem;
+}
+
+/* ─────────────────────────────────────────────
+ FORM INPUT
+───────────────────────────────────────────── */
+.form-control {
+	border-radius: 8px;
+	border: 1.5px solid #dee2e6;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+	border-color: #0d6efd;
+	box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.form-control.is-invalid {
+	border-color: #dc3545;
+	box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}
+
+.form-label {
+	margin-bottom: 0.35rem;
+	font-size: 0.9rem;
+}
+
+.form-text {
+	font-size: 0.78rem;
+	color: #6c757d;
+}
+
+/* ─────────────────────────────────────────────
+ TOMBOL
+───────────────────────────────────────────── */
+.btn {
+	border-radius: 8px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+}
+
+.btn-primary {
+	background-color: #0d6efd;
+	border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+	background-color: #0b5ed7;
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.btn-outline-secondary:hover {
+	transform: translateY(-1px);
+}
+
+/* Loading state tombol prediksi */
+#btnPredict.loading {
+	pointer-events: none;
+	opacity: 0.75;
+}
+
+/* ─────────────────────────────────────────────
+ RESULT BOX (Kuat Tekan & Mutu Beton)
+───────────────────────────────────────────── */
+.result-box {
+	border: 1.5px solid #e9ecef;
+	transition: all 0.3s ease;
+}
+
+.result-box:hover {
+	border-color: #0d6efd;
+	box-shadow: 0 2px 8px rgba(13, 110, 253, 0.1);
+}
+
+#resultMPa {
+	font-size: 2.2rem;
+	font-weight: 700;
+	letter-spacing: -0.5px;
+}
+
+#resultMutu {
+	font-size: 2rem;
+	font-weight: 700;
+}
+
+/* ─────────────────────────────────────────────
+ MEMBERSHIP TABLE
+───────────────────────────────────────────── */
+.membership-variable {
+	margin-bottom: 1rem;
+}
+
+.membership-variable:last-child {
+	margin-bottom: 0;
+}
+
+.membership-var-label {
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: #495057;
+	margin-bottom: 0.4rem;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+}
+
+.membership-term-row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 0.3rem;
+}
+
+.membership-term-name {
+	font-size: 0.8rem;
+	color: #6c757d;
+	min-width: 100px;
+}
+
+.membership-bar-wrap {
+	flex: 1;
+	background-color: #e9ecef;
+	border-radius: 999px;
+	height: 10px;
+	overflow: hidden;
+}
+
+.membership-bar {
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #0d6efd, #6ea8fe);
+	transition: width 0.5s ease;
+}
+
+.membership-degree-val {
+	font-size: 0.78rem;
+	color: #495057;
+	min-width: 38px;
+	text-align: right;
+}
+
+/* ─────────────────────────────────────────────
+ RULES TABLE
+───────────────────────────────────────────── */
+.table th {
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.3px;
+	color: #495057;
+}
+
+.table td {
+	font-size: 0.82rem;
+	vertical-align: middle;
+}
+
+.badge-consequence {
+	font-size: 0.72rem;
+	padding: 0.3em 0.65em;
+	border-radius: 6px;
+}
+
+/* Warna badge consequence */
+.badge-sangat-rendah  { background-color: #6c757d; color: #fff; }
+.badge-rendah         { background-color: #fd7e14; color: #fff; }
+.badge-sedang         { background-color: #ffc107; color: #212529; }
+.badge-tinggi         { background-color: #0d6efd; color: #fff; }
+.badge-sangat-tinggi  { background-color: #198754; color: #fff; }
+
+/* Progress bar firing strength */
+.fs-bar-wrap {
+	background-color: #e9ecef;
+	border-radius: 999px;
+	height: 8px;
+	min-width: 60px;
+	overflow: hidden;
+}
+
+.fs-bar {
+	height: 100%;
+	border-radius: 999px;
+	background: linear-gradient(90deg, #198754, #75b798);
+	transition: width 0.5s ease;
+}
+
+/* ─────────────────────────────────────────────
+ CHART
+───────────────────────────────────────────── */
+#chartDefuzz {
+	border-radius: 8px;
+}
+
+/* ─────────────────────────────────────────────
+ PLACEHOLDER
+───────────────────────────────────────────── */
+#placeholderResult {
+	border: 2px dashed #dee2e6;
+	background-color: #fff;
+	border-radius: 12px;
+}
+
+/* ─────────────────────────────────────────────
+ ALERT
+───────────────────────────────────────────── */
+.alert {
+	border-radius: 10px;
+	font-size: 0.88rem;
+}
+
+/* ─────────────────────────────────────────────
+ ANIMASI FADE-IN PANEL HASIL
+───────────────────────────────────────────── */
+@keyframes fadeInUp {
+	from {
+			opacity: 0;
+			transform: translateY(16px);
+	}
+	to {
+			opacity: 1;
+			transform: translateY(0);
+	}
+}
+
+#panelHasil {
+	animation: fadeInUp 0.4s ease forwards;
+}
+
+/* ─────────────────────────────────────────────
+ RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 768px) {
+	#resultMPa,
+	#resultMutu {
+			font-size: 1.6rem;
+	}
+
+	.card-body {
+			padding: 1rem;
+	}
+
+	.membership-term-name {
+			min-width: 75px;
+	}
+}
+
+@media (max-width: 576px) {
+	.navbar-brand {
+			font-size: 0.9rem;
+	}
+
+	.container {
+			padding-left: 12px;
+			padding-right: 12px;
+	}
+}
